@@ -82,8 +82,10 @@ export default function EventPageClient({ title, support, actos, orden, reglas, 
         <p style={{ fontSize: 'clamp(1rem, 3vw, 1.5rem)' }} className="text-[#C91E1F] mt-2 text-center">{date}</p>
         <p style={{ fontSize: 'clamp(1rem, 3vw, 1.5rem)' }} className="text-[#C91E1F] text-center">{time}</p>
 
-        <div className="mt-4 min-h-[80px] text-base uppercase text-gray-700">
-          {description}
+        <div className="mt-4 min-h-[80px] text-base uppercase text-gray-700 flex flex-col gap-2">
+          {description.split('\n').filter(Boolean).map((para, i) => (
+            <p key={i}>{para}</p>
+          ))}
         </div>
 
         {/* Expandables */}
@@ -108,14 +110,16 @@ export default function EventPageClient({ title, support, actos, orden, reglas, 
         <div className="mt-6 flex flex-col gap-1 uppercase" style={{ fontSize: 'clamp(0.9rem, 3vw, 1.25rem)' }}>
           {filteredVariants.map((v) => {
             const isSelected = selectedVariant?.id === v.id
+            const soldOut = v.available === 0
             return (
               <button
                 key={v.id}
-                onClick={() => setSelectedVariant(v)}
-                className={`flex justify-between text-left transition-colors ${isSelected ? 'text-[#C91E1F]' : 'text-black'}`}
+                onClick={() => !soldOut && setSelectedVariant(v)}
+                disabled={soldOut}
+                className={`flex justify-between text-left transition-colors ${soldOut ? 'text-gray-400 cursor-not-allowed' : isSelected ? 'text-[#C91E1F]' : 'text-black'}`}
               >
                 <span>{v.title == 'General Admission' ? 'ADMISIÓN GENERAL' : v.title}</span>
-                <span>{parseFloat(v.price) === 0 ? 'GRATIS' : '$' + parseFloat(v.price).toLocaleString('es-MX')}</span>
+                <span>{soldOut ? 'AGOTADO' : parseFloat(v.price) === 0 ? 'GRATIS' : '$' + parseFloat(v.price).toLocaleString('es-MX')}</span>
               </button>
             )
           })}
@@ -124,7 +128,7 @@ export default function EventPageClient({ title, support, actos, orden, reglas, 
         <hr className="border-black mt-4" />
 
         {/* Quantity + buy */}
-        {selectedVariant && (
+        {selectedVariant && selectedVariant.available > 0 && (
           <div className="flex items-center justify-between mt-4">
             <div className="flex items-center gap-3 uppercase" style={{ fontSize: 'clamp(0.9rem, 3vw, 1.25rem)' }}>
               <span>Boletos:</span>
