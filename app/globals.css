@@ -1,5 +1,18 @@
 @import "tailwindcss";
 
+/* Normalized DIN variant with explicit line-box metrics so Mac/Windows render identically.
+   ascent + descent + line-gap = 100% → line-box equals exactly 1em at line-height:1,
+   eliminating the ~15px vertical shift Mac Core Text causes vs Windows GDI. */
+@font-face {
+  font-family: 'DINNormalized';
+  src: url('/fonts/DINCondensedBold.ttf') format('truetype');
+  font-weight: bold;
+  font-style: normal;
+  ascent-override: 85%;
+  descent-override: 15%;
+  line-gap-override: 0%;
+}
+
 :root {
   --background: #fff;
   --foreground: #111;

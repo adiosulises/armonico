@@ -166,7 +166,7 @@ export default async function HeroCartelera() {
       <section
         id="inicio"
         className="h-screen min-h-screen uppercase flex items-center justify-center text-center overflow-hidden"
-        style={{ fontFamily: 'var(--font-din)' }}
+        style={{ fontFamily: 'DINNormalized, var(--font-din)' }}
       >
         <div className="w-full px-4 md:px-8 lg:px-30">
           <hr className="border-black" />

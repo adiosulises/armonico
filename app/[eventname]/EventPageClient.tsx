@@ -64,7 +64,7 @@ export default function EventPageClient({ title, support, actos, orden, reglas, 
   })()
 
   return (
-    <section className="min-h-screen flex flex-col md:flex-row pb-6 sm:pb-0">
+    <section className="min-h-screen flex flex-col md:flex-row pb-10">
 
       {/* Flyer */}
       <div className="w-full md:w-3/5 flex items-center justify-center py-10 md:py-0">
@@ -74,7 +74,7 @@ export default function EventPageClient({ title, support, actos, orden, reglas, 
       </div>
 
       {/* Info */}
-      <div className="w-full md:w-2/5 flex flex-col justify-center px-6 md:pr-16 md:pl-0 gap-2 pb-12 md:pb-0">
+      <div className="w-full md:w-2/5 flex flex-col justify-center px-6 md:pr-16 md:pl-0 gap-2 pb-12 md:pb-0 pt-5">
 
         <h1 style={{ fontSize: 'clamp(2rem, 7vw, 4.5rem)' }} className="uppercase leading-none text-center">{title}</h1>
         <p style={{ fontSize: 'clamp(1.2rem, 4vw, 2.25rem)' }} className="uppercase text-gray-500 text-center">{support || '\u00A0'}</p>
@@ -116,7 +116,7 @@ export default function EventPageClient({ title, support, actos, orden, reglas, 
                 key={v.id}
                 onClick={() => !soldOut && setSelectedVariant(v)}
                 disabled={soldOut}
-                className={`flex justify-between text-left transition-colors ${soldOut ? 'text-gray-400 cursor-not-allowed' : isSelected ? 'text-[#C91E1F]' : 'text-black'}`}
+                className={`flex justify-between text-left transition-colors hover:cursor-pointer ${soldOut ? 'text-gray-400 cursor-not-allowed' : isSelected ? 'text-[#C91E1F]' : 'text-black'}`}
               >
                 <span>{v.title == 'General Admission' ? 'ADMISIÓN GENERAL' : v.title}</span>
                 <span>{soldOut ? 'AGOTADO' : parseFloat(v.price) === 0 ? 'GRATIS' : '$' + parseFloat(v.price).toLocaleString('es-MX')}</span>
