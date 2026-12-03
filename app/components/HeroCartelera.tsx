@@ -29,18 +29,25 @@ const PRODUCT_QUERY = `
 
 function getNextEvent(products: any[]) {
   const now = new Date()
-  const events = products
+  const all = products
     .map(({ node }: any) => {
       const metafield = node.metafields?.[0]
       if (!metafield?.value) return null
       const evey = JSON.parse(metafield.value)
       const startAt = new Date(evey.start_at)
-
       return { node, evey, startAt }
     })
-    .filter((e): e is NonNullable<typeof e> => e !== null && e.startAt >= now)
+    .filter((e): e is NonNullable<typeof e> => e !== null)
+
+  const upcoming = all
+    .filter(e => e.startAt >= now)
     .sort((a, b) => a.startAt.getTime() - b.startAt.getTime())
-  return events[0] ?? null
+
+  if (upcoming.length > 0) return upcoming[0]
+
+  // No future events — show the most recent past event
+  const past = all.sort((a, b) => b.startAt.getTime() - a.startAt.getTime())
+  return past[0] ?? null
 }
 
 function formatDate(dateStr: string) {
